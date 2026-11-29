@@ -24,12 +24,10 @@ function tile(item) {
     ? `<span class="thumb" style="background-image:url('${esc(item.image)}')"><img src="${esc(item.image)}" alt="${esc(name)}" loading="lazy"></span>`
     : `<span class="thumb text">${esc(item.url)}</span>`;
   const slot = node("span", "tile-slot");
-  button(slot, {
-    href: item.url || "#",
-    variant: "text",
-    size: "m",
-    children: snippet(`<span class="tile-inner">${thumb}<span class="name">${esc(name)}</span></span>`),
-  });
+  const a = node("a", "tile");
+  a.href = item.url || "#";
+  a.innerHTML = `<span class="tile-inner">${thumb}<span class="name">${esc(name)}</span></span>`;
+  slot.append(a);
   return slot;
 }
 
@@ -38,7 +36,7 @@ function header(title, back) {
   h.append(node("h1", null, esc(title)));
   if (back) {
     const slot = node("span", "back-slot");
-    button(slot, { href: back, variant: "text", children: text("back") });
+    button(slot, { href: back, variant: "text", size: "s", children: text("back") });
     h.append(slot);
   }
   return h;
