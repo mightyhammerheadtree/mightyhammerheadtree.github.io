@@ -163,7 +163,24 @@ a:focus-visible { outline:2px solid var(--m3c-on-surface); outline-offset:2px; }
   outline:2px solid var(--m3c-on-surface);
   outline-offset:-2px;
 }
-.name { display:block; margin-top:0.45rem; font-size:12px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.name {
+  display:grid;
+  place-items:center;
+  min-height:2.1rem;
+  margin-top:0.45rem;
+  padding:0.2rem 0.5rem;
+  font-size:12px;
+  line-height:1;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  border-radius:var(--m3-shape-small);
+  transition:background-color 150ms ease;
+}
+.tile:hover .name,
+.tile:focus-visible .name {
+  background-color:var(--m3c-surface-container-high);
+}
 
 /* settings row */
 .row { display:flex; align-items:center; gap:0.5rem; margin-bottom:0.75rem; }
