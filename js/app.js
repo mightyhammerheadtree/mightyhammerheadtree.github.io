@@ -4,7 +4,7 @@ import {
   createRawSnippet,
   mount,
   unmount,
-} from "/js/m3svelte.js";
+} from "https://cdn.jsdelivr.net/gh/mightyhammerheadtree/m3svelte.js@main/m3svelte.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
