@@ -21,14 +21,14 @@ const button = (target, props) => mount(Button, { target, props: { size: "xs", .
 function tile(item) {
   const name = item.name || item.url || "";
   const thumb = item.image
-    ? `<img src="${esc(item.image)}" alt="${esc(name)}" loading="lazy">`
-    : esc(item.url);
+    ? `<span class="thumb" style="background-image:url('${esc(item.image)}')"><img src="${esc(item.image)}" alt="${esc(name)}" loading="lazy"></span>`
+    : `<span class="thumb text">${esc(item.url)}</span>`;
   const slot = node("span", "tile-slot");
   button(slot, {
     href: item.url || "#",
     variant: "text",
     size: "m",
-    children: snippet(`<span class="tile-inner"><span class="thumb${item.image ? "" : " text"}">${thumb}</span><span class="name">${esc(name)}</span></span>`),
+    children: snippet(`<span class="tile-inner">${thumb}<span class="name">${esc(name)}</span></span>`),
   });
   return slot;
 }
