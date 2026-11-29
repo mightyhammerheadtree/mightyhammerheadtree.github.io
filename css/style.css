@@ -100,11 +100,12 @@ a:focus-visible { outline:2px solid var(--m3c-on-surface); outline-offset:2px; }
 }
 .wrap header .back-slot > .m3-container:hover { opacity:1; }
 
-/* Tiles: plain <a.tile> — not a Button, so no fixed-height clipping.
-   m3svelte Button is still available for actual buttons elsewhere. */
+/* Tiles — now M3 Buttons again (fixed upstream to not clip: height:auto + min-height).
+   We use a custom app-tile class that keeps ripple (::after) instead of the generic .tile bleed. */
 .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(var(--size), 1fr)); gap:1.6rem var(--gap); }
 .tile-slot { display:block; min-width:0; }
-.tile {
+.tile,
+.m3-container.app-tile {
   display:block;
   width:100%;
   height:auto;
@@ -114,9 +115,14 @@ a:focus-visible { outline:2px solid var(--m3c-on-surface); outline-offset:2px; }
   background:transparent;
   color:var(--m3c-on-surface);
   text-align:center;
+  --shape:0; --square-shape:0; --pressed-shape:0;
 }
-.tile:focus-visible { outline:none; }
+.tile:focus-visible,
+.m3-container.app-tile:focus-visible { outline:none; }
 .tile-inner { display:block; }
+/* ensure Button app-tile can grow (upstream is height:auto+min-height, but make sure) */
+.m3-container.app-tile { min-height:0; }
+.m3-container.app-tile .tile-inner { display:block; }
 .thumb {
   position:relative;
   display:block;
@@ -132,16 +138,19 @@ a:focus-visible { outline:2px solid var(--m3c-on-surface); outline-offset:2px; }
 }
 .thumb.text { display:grid; place-items:center; padding:0.5rem; overflow-wrap:anywhere; }
 /* image is background; keep <img> for alt/a11y but visually hidden */
-.tile img {
+.tile img,
+.m3-container.app-tile img {
   position:absolute;
   width:1px;
   height:1px;
   opacity:0;
   pointer-events:none;
 }
-/* highlight is outline only — no image scale, no background clear */
+/* highlight is outline only — no image scale, no background clear; ripple is via m3-layer ::after */
 .tile:hover .thumb,
-.tile:focus-visible .thumb {
+.tile:focus-visible .thumb,
+.m3-container.app-tile:hover .thumb,
+.m3-container.app-tile:focus-visible .thumb {
   outline:2px solid var(--m3c-on-surface);
   outline-offset:-2px;
 }

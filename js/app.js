@@ -24,10 +24,13 @@ function tile(item) {
     ? `<span class="thumb" style="background-image:url('${esc(item.image)}')"><img src="${esc(item.image)}" alt="${esc(name)}" loading="lazy"></span>`
     : `<span class="thumb text">${esc(item.url)}</span>`;
   const slot = node("span", "tile-slot");
-  const a = node("a", "tile");
-  a.href = item.url || "#";
-  a.innerHTML = `<span class="tile-inner">${thumb}<span class="name">${esc(name)}</span></span>`;
-  slot.append(a);
+  // Use M3 Button again so tiles have ripple + M3 states (upstream fixed clipping)
+  button(slot, {
+    href: item.url || "#",
+    variant: "text",
+    class: "app-tile",
+    children: snippet(`<span class="tile-inner">${thumb}<span class="name">${esc(name)}</span></span>`),
+  });
   return slot;
 }
 
